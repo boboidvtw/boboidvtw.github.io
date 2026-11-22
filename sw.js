@@ -2,7 +2,7 @@
 // 只用這個前綴辨認「自己的」快取。同一個 origin 上還有別的 App（見 EXCLUDED_PATH_PREFIXES），
 // activate 清舊快取時只能動這個前綴底下的，否則會把它們的離線快取一起刪掉。
 const CACHE_PREFIX = 'sigma-calc-';
-const CACHE_NAME = CACHE_PREFIX + 'v3.12.0';
+const CACHE_NAME = CACHE_PREFIX + 'v3.12.1';
 const ASSETS = [
   '/',
   '/index.html',
@@ -24,7 +24,11 @@ const EXCLUDED_PATH_PREFIXES = ['/super-calculator/'];
 // Install: pre-cache core assets
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+    // cache: 'reload' 繞過 HTTP 快取（GitHub Pages 是 max-age=600）。
+    // 不帶的話，addAll 會把瀏覽器裡的舊頁面存進「新版」快取，改版等於沒改。
+    caches.open(CACHE_NAME).then(cache =>
+      cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' })))
+    )
   );
   self.skipWaiting();
 });
