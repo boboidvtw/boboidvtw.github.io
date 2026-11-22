@@ -62,7 +62,7 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "description": "免費線上科學計算機，內建 112 條公式庫、函數繪圖、3D 曲面、微積分可視化、單位換算與即時匯率。",
       "browserRequirements": "Chrome 90+, Firefox 88+, Safari 14+, Edge 90+",
-      "softwareVersion": "3.12.1",
+      "softwareVersion": "3.12.2",
       "inLanguage": ["zh-TW", "en", "zh-CN", "ja"],
       "author": { "@type": "Person", "name": "boboidvtw" }
     }
@@ -3067,7 +3067,7 @@
             { id: 45, name: '投資報酬率 ROI', expr: '(V2-V1)/V1*100',           vars: ['V2','V1'],         category: '財務',  group: '金融' },
             { id: 46, name: '72法則',         expr: '72/r',                      vars: ['r'],               category: '財務',  group: '金融' },
             { id: 47, name: '本益比 P/E',     expr: 'P/E',                       vars: ['P','E'],           category: '財務',  group: '金融' },
-            { id: 48, name: '實質年利率 EAR', expr: '(1+r/n)^n-1',               vars: ['r','n'],           category: '財務',  group: '金融', tier: 'pro' },
+            { id: 48, name: '實質年利率 EAR', expr: '((1+r/n)^n-1)*100',         vars: ['r','n'],           category: '財務',  group: '金融', tier: 'pro' },
             { id: 49, name: '損益平衡點',     expr: 'FC/(P-VC)',                 vars: ['FC','P','VC'],     category: '財務',  group: '金融', tier: 'pro' },
 
             // 科學
@@ -3205,7 +3205,7 @@
             48: { r: '名目年利率 %（如 5）', n: '每年複利次數' },
             49: { FC: '固定成本', P: '單位售價', VC: '單位變動成本' },
             // 科學
-            50: { n: '莫耳數 (mol)', T: '溫度 (K)', V: '體積 (L)' },
+            50: { n: '莫耳數 (mol)', T: '溫度 (K)', V: '體積 (m³，1 公升 = 0.001)' },
             51: { m: '質量 (g)', M: '莫耳質量 (g/mol)' },
             52: { n: '莫耳數 (mol)', V: '體積 (L)' },
             53: { H: 'H⁺ 濃度 (mol/L)' },
