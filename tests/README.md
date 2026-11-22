@@ -34,7 +34,10 @@ node --test tests/*.test.js
 | `paste-sanitize.test.js` | 貼上／`#calc=` 的清洗與驗證邊界。接受的案例還要求引擎算出**正確答案** |
 | `paste-security.test.js` | 具體的繞過構造（`abs.constructor`、`exp.call`、逗號運算子…）全部必須被拒 |
 | `formulas.test.js` | 公式代入與計算結果：新公式的獨立期望值、% 換算、id 唯一、id／Tier 與 Bobo Labs 灰卡一致 |
-| `sw.test.js` | `sw.js` 與同源子路徑 App 共存：activate 只清 `sigma-calc-*`、fetch 不攔截 `EXCLUDED_PATH_PREFIXES` |
+| `formulas-core.test.js` | #1–#110 既有公式的字面期望值 |
+| `formula-submit.test.js` | 按「計算」之後：失敗時不留上一題答案、不關視窗、不寫歷史 |
+| `formula-counts.test.js` | 對外宣稱的公式條數與 Pro 清單 = 程式實際值 |
+| `sw.test.js` | `sw.js` 與同源子路徑 App 共存：activate 只清 `sigma-calc-*`、fetch 不攔截 `EXCLUDED_PATH_PREFIXES`；install 繞過 HTTP 快取 |
 
 ## 這些測試在守什麼
 

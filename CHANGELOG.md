@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.12.1] - 2026-11-22 — 修正錯誤答案與錯誤的 Free / Pro 條數
+
+### 🐛 修正（P0）：算不出來時顯示上一題答案
+
+公式計算回傳 Error 時，原本直接關掉視窗、不更新畫面。先算 120 萬房貸 3%，再算 240 萬 0%，
+畫面仍是第一題的 11,587.29（正解 20,000）。改為：主畫面顯示 `Error`、視窗不關並顯示原因、
+不寫入歷史。
+
+### 🐛 修正：數學上有解卻回傳 Error
+
+新增 `formulaLimitCases`：#40 房貸、#43 年金終值、#44 年金現值、#113 定期定額在利率 0，
+以及 #58 等比級數在公比 1 時，改用極限值算式。
+
+### 🐛 修正：#113 定期定額終值高估（v3.12.0 引入）
+
+欄位標的是「年化報酬率」，換算卻用名目利率的 `r/12`。改為等效月報酬 `(1+r)^(1/12)-1`，
+與 #111 CAGR 的「年化」同義。月投 1 萬、6%、30 年：10,045,150 → 9,745,130（原本高估 3.1%）。
+#40 房貸是名目利率慣例，維持 `/12`。
+
+### 🐛 修正：Free / Pro 條數
+
+實際是 **Free 68 / Pro 44**。v3.10.3 把 #79 改回 Free 時文案沒同步（應為 60 / 40，仍寫 59 / 41），
+v3.12.0 又在錯的數字上加成 67 / 45。Pricing、FAQ、JSON-LD、README、分層文件一併更正。
+
+### 🐛 修正：Service Worker 把舊頁面存進新版快取
+
+`install` 的 `cache.addAll()` 會先讀 HTTP 快取（GitHub Pages `max-age=600`）。實測 v3.12.1 的
+快取裡，`/` 仍是 v3.12.0。改為以 `cache: 'reload'` 預快取。
+
+### 測試
+
+- `sw.test.js`：install 一律繞過 HTTP 快取。
+- `formulas-core.test.js`：#1–#110 既有 100 條各一組字面期望值。
+- `formula-submit.test.js`：失敗時不留舊答案、不關視窗、不寫歷史。
+- `formula-counts.test.js`：對外宣稱的條數由 `builtInFormulas` 核對，並鎖住 Pro 清單。
+- `formulas.test.js`：補 #113 等效月利率與 5 個極限值。
+- `CACHE_NAME` bump 為 `sigma-calc-v3.12.1`。
+
 ## [3.12.0] - 2026-11-18 — 公式庫擴充：金融 +8、健康 +4（共 112 條）
 
 給 Bobo Labs 公式文章庫補新題目，優先補最接近 Pro 付費轉換的金融與健康類。
@@ -34,6 +72,7 @@ id 從 111 起，文章內嵌的 `?formula=N` 依賴這些 id，**之後不要�
   id 唯一、新公式的 id／分類／Tier（Bobo Labs 灰卡依賴）、變數說明齊全。
   變異驗證：拿掉 #115 的 `varTransform`，兩個測試轉紅。
 - 站內計數同步：100 → 112 條、Free 59 → 67、Pro 41 → 45（meta、FAQ、Pricing、說明）。
+  **此處的 Free / Pro 數字有誤，已於 3.12.1 更正為 68 / 44。**
 - `CACHE_NAME` bump 為 `sigma-calc-v3.12.0`；README 版本徽章同步。
 
 ## [3.11.3] - 2026-11-04 — SW 與同源子路徑 App 共存

@@ -48,6 +48,7 @@ const FUNCTION_MARKERS = [
   'function sanitizePastedExpression',
   'function calculate(expr)',
   'function substituteFormulaVars',
+  'function evaluateFormula',
 ];
 
 const EXPORTED = [
@@ -57,12 +58,14 @@ const EXPORTED = [
   '_resolveCommas',
   '_pastedTokensAllowed',
   'substituteFormulaVars',
+  'evaluateFormula',
 ];
 
 // 公式庫資料（2026-11-18 加入）：非函式，另外驗型別
 const DATA_REGIONS = [
   ['builtInFormulas', /( *const builtInFormulas = \[[\s\S]*?\n *\];\n)/, Array.isArray],
   ['varDescMap',      /( *const varDescMap = \{[\s\S]*?\n *\};\n)/,      v => v && typeof v === 'object'],
+  ['formulaLimitCases', /( *const formulaLimitCases = \{[\s\S]*?\n *\};\n)/, v => v && typeof v === 'object'],
   ['varTransform',    /( *const varTransform = \{[\s\S]*?\n *\};\n)/,    v => v && typeof v === 'object'],
 ];
 

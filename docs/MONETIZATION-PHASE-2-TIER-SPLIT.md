@@ -3,8 +3,9 @@
 > **建立**：2026-05-27（Phase 2.1）
 > **落地**：2026-06-03（Phase 2.3，commit `7ee5334`，v3.8.0）
 > **狀態**：✅ 已實作 — 41 條 Pro 公式皆已加 `tier: 'pro'` 欄位（`index.html`），UI 鎖頭 + 點擊攔截到 Pricing modal 全部上線
-> **總計**：Free 59 / Pro 41
-> **驗證**：`curl -s https://boboidvtw.github.io/index.html | grep -c "tier: 'pro'"` 應回 41
+> **總計（v3.8.0 落地時）**：Free 59 / Pro 41
+> **現況（v3.12.1）**：Free 68 / Pro 44。下方清單是落地時的決策紀錄；之後 #79 於 v3.10.3 改回 Free，#111–#122 於 v3.12.0 新增（Pro：113、114、116、121）。現行清單以 `index.html` 為準，`tests/formula-counts.test.js` 會核對。
+> **驗證**：`curl -s https://boboidvtw.github.io/index.html | grep -c "tier: 'pro'"` 應回 44
 > **參考**：[[supercalc-monetization-plan]] 第二層 Freemium 章節 / `CHANGELOG.md [3.8.0]`
 
 ---

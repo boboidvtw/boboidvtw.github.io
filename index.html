@@ -62,7 +62,7 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "description": "免費線上科學計算機，內建 112 條公式庫、函數繪圖、3D 曲面、微積分可視化、單位換算與即時匯率。",
       "browserRequirements": "Chrome 90+, Firefox 88+, Safari 14+, Edge 90+",
-      "softwareVersion": "3.12.0",
+      "softwareVersion": "3.12.1",
       "inLanguage": ["zh-TW", "en", "zh-CN", "ja"],
       "author": { "@type": "Person", "name": "boboidvtw" }
     }
@@ -95,7 +95,7 @@
         {
           "@type": "Question",
           "name": "免費版與 Pro 版差在哪裡？",
-          "acceptedAnswer": { "@type": "Answer", "text": "免費版永久免費，含基礎與科學計算、函數繪圖、67 條公式與單位匯率換算；Pro 版（月付 $2.99 / 年付 $19.99，7 天免費試用）解鎖全部 112 條公式、切線 / 積分 / 斜率場 / 多函數交點 / 統計圖表、3D 表面繪圖與 SVG 匯出。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "免費版永久免費，含基礎與科學計算、函數繪圖、68 條公式與單位匯率換算；Pro 版（月付 $2.99 / 年付 $19.99，7 天免費試用）解鎖全部 112 條公式、切線 / 積分 / 斜率場 / 多函數交點 / 統計圖表、3D 表面繪圖與 SVG 匯出。" }
         }
       ]
     }
@@ -1209,6 +1209,9 @@
             border-radius: 8px;
             background: var(--bg-dark-tertiary); color: var(--text-dark);
         }
+        /* 不用 display:none 隱藏空訊息：role="alert" 要常駐，螢幕報讀器才會唸出後來填入的文字 */
+        .modal-error { color: var(--red-text); font-size: 13px; line-height: 1.5; margin: 0 0 12px; }
+        .modal-error:empty { margin: 0; }
         .modal-buttons { display: flex; gap: 8px; }
         .modal-buttons button { flex: 1; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
         .btn-calculate { background: var(--primary); color: var(--text-on-accent); }
@@ -2643,7 +2646,7 @@
                 <button class="help-close-btn" id="pricingCloseBtn" aria-label="關閉升級視窗">✕</button>
             </div>
             <p class="pricing-intro">
-                解鎖 <strong>45 條進階公式</strong>（量子 / 相對論 / 金融工程 / TDEE / 訊號處理…）
+                解鎖 <strong>44 條進階公式</strong>（量子 / 相對論 / 金融工程 / TDEE / 訊號處理…）
                 ＋ <strong>7 個 Pro 繪圖工具</strong>（切線 / 積分 / 斜率場 / 交點 / 統計 / 3D / SVG 匯出）。
                 PayPal 自動續訂，<strong>7 天免費試用</strong>，隨時取消。
             </p>
@@ -2664,7 +2667,7 @@
                     <div class="pricing-col-title">Free</div>
                     <div class="pricing-col-price">$0 <span class="pricing-col-cycle">永久</span></div>
                     <ul class="pricing-features">
-                        <li>✅ 67 條基礎公式（國中／高中／大一通識）</li>
+                        <li>✅ 68 條基礎公式（國中／高中／大一通識）</li>
                         <li>✅ 完整科學計算機 + 進位 / 工程 / 統計</li>
                         <li>✅ 函數繪圖基礎（單變數 + zoom + 多函數）</li>
                         <li>✅ 單位 / 匯率 / 自建公式 / 計算記錄</li>
@@ -2679,7 +2682,7 @@
                         <span class="pricing-col-cycle" id="pricingDisplayCycle">/月</span>
                     </div>
                     <ul class="pricing-features">
-                        <li>✨ 包含全部 Free + <strong>45 條 Pro 公式</strong>（量子 / E=mc² / 金融工程）</li>
+                        <li>✨ 包含全部 Free + <strong>44 條 Pro 公式</strong>（量子 / E=mc² / 金融工程）</li>
                         <li>✨ 切線 / 積分 / 斜率場 / 交點求解</li>
                         <li>✨ 統計圖表 / 3D 曲面 / SVG 匯出</li>
                         <li>✨ PayPal <strong>7 天免費試用</strong>，隨時取消</li>
@@ -2703,6 +2706,7 @@
             <div class="modal-title" id="modalTitle">計算公式</div>
             <div class="modal-formula" id="modalFormula"></div>
             <div class="modal-variables" id="modalVariables"></div>
+            <p class="modal-error" id="modalError" role="alert"></p>
             <div class="modal-buttons">
                 <button class="btn-calculate" id="calculateFormulaBtn">計算</button>
                 <button class="btn-close-modal" id="closeModalBtn">關閉</button>
@@ -2855,7 +2859,7 @@
             <p><strong>Q: 我的歷史紀錄會被上傳嗎？</strong><br>A: 絕對不會。我們無後端資料庫，所有設定均存於本地。詳見<a href="docs/privacy.html" style="color: var(--guide-accent); text-decoration: underline;">隱私權政策</a>。</p>
             <p><strong>Q: ∑ Calc 可以安裝成 App 嗎？</strong><br>A: 可以。∑ Calc 是 PWA（漸進式網頁應用），在 Chrome / Edge / Safari 使用「安裝」或「加入主畫面」，即可像原生 App 一樣離線使用。</p>
             <p><strong>Q: ∑ Calc 支援哪些語言？</strong><br>A: 繁體中文、English、简体中文、日本語共四種語言，透過右上角語言選單即可切換。</p>
-            <p><strong>Q: 免費版與 Pro 版差在哪裡？</strong><br>A: 免費版永久免費，含基礎與科學計算、函數繪圖、67 條公式與單位匯率換算；Pro 版（月付 $2.99 / 年付 $19.99，7 天免費試用）解鎖全部 112 條公式、切線 / 積分 / 斜率場 / 多函數交點 / 統計圖表、3D 表面繪圖與 SVG 匯出。</p>
+            <p><strong>Q: 免費版與 Pro 版差在哪裡？</strong><br>A: 免費版永久免費，含基礎與科學計算、函數繪圖、68 條公式與單位匯率換算；Pro 版（月付 $2.99 / 年付 $19.99，7 天免費試用）解鎖全部 112 條公式、切線 / 積分 / 斜率場 / 多函數交點 / 統計圖表、3D 表面繪圖與 SVG 匯出。</p>
         </section>
 
         <!-- Footer / Trust Pages -->
@@ -3253,7 +3257,7 @@
             // v3.12.0 擴充
             111: { V2: '期末價值', V1: '期初價值', t: '年數' },
             112: { r: '名目年報酬率 %（如 5）', i: '年通膨率 %（如 2）' },
-            113: { PMT: '每月投入金額', r: '預期年化報酬率 %（如 6）→ 自動換算月利率', n: '投入月數' },
+            113: { PMT: '每月投入金額', r: '預期年化報酬率 %（如 6）→ 自動換算等效月報酬', n: '投入月數' },
             114: { P: '初始本金', g: '股價年成長率 %（如 3）', y: '殖利率 %（如 4，股利全數再投入）', t: '年數' },
             115: { E: '每年生活支出', r: '安全提領率 %（如 4）' },
             116: { D: '每股股利（年）', y: '目標殖利率 %（如 5）' },
@@ -3277,10 +3281,21 @@
             44: { r: v => v / 100 },
             48: { r: v => v / 100 },           // 實質年利率：名目% → 小數
             112: { r: v => v / 100, i: v => v / 100 },   // 實質報酬率：% → 小數
-            113: { r: v => v / 100 / 12 },               // 定期定額：年化% → 月利率小數
+            113: { r: v => (1 + v / 100) ** (1 / 12) - 1 }, // 定期定額：年化報酬% → 等效月報酬（不是名目利率 /12）
             114: { g: v => v / 100, y: v => v / 100 },
             115: { r: v => v / 100 },                    // 4% 法則：提領率% → 小數
             116: { y: v => v / 100 },                    // 殖利率法：目標殖利率% → 小數
+        };
+
+        // ========== 公式極限值 ==========
+        // 這些輸入會讓原式變成 0/0，但數學上有明確答案（例如 0% 房貸＝本金 / 期數）。
+        // when 比對的是使用者輸入的原值，不是 varTransform 之後的值。
+        const formulaLimitCases = {
+            40:  { when: 'r', equals: 0, expr: 'P/n' },
+            43:  { when: 'r', equals: 0, expr: 'PMT*n' },
+            44:  { when: 'r', equals: 0, expr: 'PMT*n' },
+            58:  { when: 'q', equals: 1, expr: 'a*n' },
+            113: { when: 'r', equals: 0, expr: 'PMT*n' },
         };
 
         // ========== 應用狀態 ==========
@@ -6322,6 +6337,12 @@
             return out;
         }
 
+        function evaluateFormula(id, expr, vars, values) {
+            const limit = formulaLimitCases[id];
+            const effective = limit && parseFloat(values[limit.when]) === limit.equals ? limit.expr : expr;
+            return calculate(substituteFormulaVars(effective, vars, varTransform[id] || {}, values));
+        }
+
         window.selectFormula = (id, name, expr, vars) => {
             const desc = varDescMap[id] || {};
             document.getElementById('modalTitle').textContent = name;
@@ -6338,32 +6359,38 @@
             window.currentFormulaVars = vars;
             window.currentFormulaName = name;
             window.currentFormulaId = id;
+            document.getElementById('modalError').textContent = '';
             openModal(formulaModal);
         };
 
         closeModalBtn.addEventListener('click', () => closeModal(formulaModal));
 
-        calculateFormulaBtn.addEventListener('click', () => {
+        function submitFormula() {
             const values = {};
             for (let v of window.currentFormulaVars) {
                 const raw = document.getElementById(`var_${v}`).value;
                 if (raw === '') { alert(`請輸入 ${v} 的值`); return; }
                 values[v] = raw;
             }
-            const expr = substituteFormulaVars(window.currentFormulaExpr, window.currentFormulaVars,
-                varTransform[window.currentFormulaId] || {}, values);
-            const result = calculate(expr);
-            if (result !== 'Error') {
-                currentDisplay = result.toString();
-                displayFormula.textContent = window.currentFormulaName;
-                updateDisplay();
-                savedFormulas.unshift({ id: Date.now(), formula: window.currentFormulaName, result });
-                if (savedFormulas.length > 50) savedFormulas.pop();
-                localStorage.setItem('savedFormulas', JSON.stringify(savedFormulas));
-                renderSaved();
+            const result = evaluateFormula(window.currentFormulaId, window.currentFormulaExpr,
+                window.currentFormulaVars, values);
+            const errorEl = document.getElementById('modalError');
+            // 失敗也要更新主畫面：否則使用者關掉視窗後，會把上一題答案當成這題的
+            currentDisplay = result.toString();
+            displayFormula.textContent = window.currentFormulaName;
+            updateDisplay();
+            if (result === 'Error') {
+                errorEl.textContent = '無法計算：請檢查輸入值（可能是分母為 0，或超出公式適用範圍）。';
+                return;
             }
+            errorEl.textContent = '';
+            savedFormulas.unshift({ id: Date.now(), formula: window.currentFormulaName, result });
+            if (savedFormulas.length > 50) savedFormulas.pop();
+            localStorage.setItem('savedFormulas', JSON.stringify(savedFormulas));
+            renderSaved();
             closeModal(formulaModal);
-        });
+        }
+        calculateFormulaBtn.addEventListener('click', submitFormula);
 
         // ========== Exchange Rates ==========
         let rateUpdatedAt = localStorage.getItem('rateUpdatedAt') || '';

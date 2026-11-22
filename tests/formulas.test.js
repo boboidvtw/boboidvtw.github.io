@@ -5,7 +5,7 @@
  * 或 id / tier 被改動而讓 Bobo Labs 文章內嵌的 `?formula=N` 指到錯的公式。
  *
  * 期望值是獨立算出的字面值（Python 手算／教科書範例），不是用同一條式子在測試裡重算。
- * 代入走 index.html 裡上線的 substituteFormulaVars()，不是測試自己的副本。
+ * 計算走 index.html 裡上線的 evaluateFormula()，不是測試自己的副本。
  *
  * 執行：node --test tests/*.test.js
  */
@@ -13,15 +13,14 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { builtInFormulas, varDescMap, varTransform, substituteFormulaVars, calculate } =
+const { builtInFormulas, varDescMap, evaluateFormula } =
   require('./extract.js').load();
 
 function run(id, values) {
   const f = builtInFormulas.find(x => x.id === id);
   assert.ok(f, `找不到公式 #${id}`);
-  const expr = substituteFormulaVars(f.expr, f.vars, varTransform[id] || {}, values);
-  const result = calculate(expr);
-  assert.notStrictEqual(result, 'Error', `#${id} 計算回傳 Error（代入後：${expr}）`);
+  const result = evaluateFormula(id, f.expr, f.vars, values);
+  assert.notStrictEqual(result, 'Error', `#${id} 計算回傳 Error（輸入：${JSON.stringify(values)}）`);
   return Number(result);
 }
 
@@ -34,7 +33,7 @@ function near(actual, expected, label) {
 const CASES = [
   [111, { V2: 200, V1: 100, t: 10 },                 7.177346253629313,  '10 年翻倍的 CAGR ≈ 7.18%'],
   [112, { r: 5, i: 2 },                              2.941176470588247,  'Fisher：1.05/1.02−1，不是單純 5−2=3'],
-  [113, { PMT: 10000, r: 6, n: 12 },                 123355.62372899655, '月投 1 萬、年化 6%（月 0.5%）一年'],
+  [113, { PMT: 10000, r: 6, n: 12 },                 123265.28342037153, '月投 1 萬、年化 6% 一年：月利率是 1.06^(1/12)−1，不是 0.5%'],
   [114, { P: 100000, g: 3, y: 4, t: 10 },            198932.45399322922, '(1.03×1.04)^10 × 10 萬'],
   [115, { E: 600000, r: 4 },                         15000000,           '年花 60 萬 → 1,500 萬（25 倍）'],
   [116, { D: 3, y: 5 },                              60,                 '配 3 元、要 5% 殖利率 → 60 元'],
@@ -45,6 +44,18 @@ const CASES = [
   [121, { a: 40, rest: 60, intensity: 70 },          144,                'Karvonen：(180−60)×0.7+60'],
   [122, { h: 170 },                                  63.58,              '22 × 1.7²'],
 ];
+
+CASES.push([113, { PMT: 10000, r: 6, n: 360 }, 9745129.730519744, '30 年：用 6/12 會高估約 30 萬']);
+
+// 分母在這些點是 0，但數學上有極限值
+CASES.push(
+  [40,  { P: 2400000, r: 0, n: 120 }, 20000,   '0% 房貸 = 本金 / 期數'],
+  [43,  { PMT: 1000, r: 0, n: 12 },   12000,   '0% 年金終值 = 每期 × 期數'],
+  [44,  { PMT: 1000, r: 0, n: 12 },   12000,   '0% 年金現值 = 每期 × 期數'],
+  [113, { PMT: 10000, r: 0, n: 12 },  120000,  '0% 定期定額 = 投入總額'],
+  [40,  { P: 2400000, r: '0.00', n: 120 }, 20000, '輸入 0.00 也算零利率'],
+  [58,  { a: 2, q: 1, n: 5 },         10,      '公比 1 = 首項 × 項數'],
+);
 
 for (const [id, values, expected, label] of CASES) {
   test(`#${id} ${label}`, () => near(run(id, values), expected, `#${id}`));
